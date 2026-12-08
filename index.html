@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17191b">
+<title>Las Vegas Referee | J.O.S.</title>
+<style>
+:root{color-scheme:dark;--gold:#ff9b36;--ink:#f7f4e9;--muted:#d0d0d0;--panel:#252628}*{box-sizing:border-box}body{margin:0;background:#141517;color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:530px;margin:auto;padding:16px 12px 30px}header{text-align:center;margin:4px 0 15px}header h1{font:800 clamp(26px,7vw,38px)/1 Georgia,serif;letter-spacing:1px;color:var(--gold);margin:8px 0}header p{margin:0;color:var(--muted);font-size:13px;letter-spacing:1px}.table{border:1px solid #55585b;border-radius:20px;padding:10px;background:#202124;box-shadow:inset 0 0 0 3px #18191b}.intro{text-align:center;font-size:13px;color:var(--muted);margin:0 0 12px}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.player{border:1px solid #626367;border-radius:14px;background:#292b2e;padding:9px 5px;text-align:center;min-width:0}.player h2{font-size:16px;margin:0 0 9px}.dice-row{display:flex;justify-content:center;align-items:end;gap:12px}.dice-control{display:flex;flex-direction:column;align-items:center;gap:4px}.die{position:relative;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;gap:3px;padding:7px;background:var(--die);border:1px solid #ffffff88;border-radius:9px;width:44px;height:44px;box-shadow:inset 0 -4px 0 #0003,0 3px 4px #0005;cursor:pointer;touch-action:manipulation}.die.big{width:53px;height:53px;padding:9px}.pip{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 1px 1px #0005}.big .pip{width:8px;height:8px}.die:disabled{opacity:.55;cursor:default}.die:active:not(:disabled){transform:translateY(2px)}.count{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.kind{font-size:11px;color:var(--muted)}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid white;outline-offset:3px}.minus{border:1px solid #64666a;border-radius:7px;background:#393b3e;min-width:44px;min-height:44px;font-size:20px;line-height:1}.minus:disabled{opacity:.3;cursor:default}.total{margin:8px 0 0;border-top:1px solid #ffffff20;padding-top:5px;font-size:13px;color:var(--gold)}.actions{display:grid;gap:9px;margin-top:12px}.check{background:var(--gold);color:#18191b;border:0;border-radius:11px;padding:14px;font-weight:850;font-size:16px}.reset{background:transparent;border:1px solid #77797c;border-radius:10px;padding:10px;color:var(--muted)}#result{margin-top:13px;background:#27282a;border:1px solid #76787b;border-radius:14px;padding:12px;scroll-margin:12px}#result h2{font-size:19px;margin:0 0 7px;color:var(--gold)}#result p{margin:5px 0;font-size:14px}.ranking{list-style:none;padding:0;margin:6px 0}.ranking li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff18}.swatch{width:13px;height:13px;border-radius:4px;border:1px solid #ffffff88;flex:none}.points{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--gold)}.out{color:var(--muted)}.out .name{text-decoration:line-through}footer{text-align:center;font-size:12px;color:#b6b6b6;margin-top:14px}[hidden]{display:none!important}@media(max-width:350px){.dice-row{gap:7px}.table{padding:8px}.player{padding:8px 3px}.die{width:44px;height:44px}.die.big{width:48px;height:48px}} 
+
+/* De digitale casinotegel: geïnspireerd op de 3D-print van Kevin. */
+.tile-area{display:flex;flex-direction:column;align-items:center;margin:0 0 14px;gap:4px}.tile{width:min(100%,360px);height:auto;display:block;filter:drop-shadow(0 5px 4px #0007)}.casino-options{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}.casino-options button{background:#292b2e;border:1px solid #64666a;color:#eee;border-radius:8px;min-width:42px;min-height:44px;font-weight:700}.casino-options button[aria-pressed=true]{background:var(--gold);color:#171717;border-color:var(--gold)}.die{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px}.pip{width:5px;height:5px}.big .pip{width:7px;height:7px}.die .pip.off{visibility:hidden}.casino-label{font-size:12px;color:var(--muted);margin:0}.tile-caption{font-size:11px;color:var(--muted);margin:0}.player h2{margin-bottom:5px}.count{font-size:17px}.dice-control{gap:3px}.intro{margin-bottom:8px}.player{padding:7px 5px}.actions{margin-top:10px}.result-group{margin-top:10px}.tile .central-pip{fill:#ff8b16;stroke:#171717;stroke-width:2}.tile .stud{fill:#ff8b16;stroke:#222;stroke-width:1.6}
+#result h3{font-size:15px;margin:15px 0 6px;color:var(--ink)}.tie-note{border-left:3px solid #a6a6a6;padding:4px 8px;margin:8px 0;background:#ffffff06}.ranking li{flex-wrap:wrap;column-gap:7px;row-gap:2px}.ranking .award{flex-basis:100%;padding-left:20px;font-size:12px;color:var(--muted)}.ranking li:not(.out):not(.unpaid) .award{color:var(--gold);font-weight:700}.unpaid .points,.out .points{color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header><p>J.O.S. ACADEMY PRESENTS</p><h1>LAS VEGAS</h1><p>CASINO REFEREE</p></header>
+<section class="table" aria-label="Casino invoer">
+<div class="tile-area">
+<svg class="tile" viewBox="0 0 350 188" role="img" aria-label="Casinotegel met oranje rand en honingraatpatroon">
+ <defs><pattern id="honey" width="36" height="20.784" patternUnits="userSpaceOnUse"><rect width="36" height="21" fill="#dedcda"/><path d="M0 10.392 L6 0 L18 0 L24 10.392 L18 20.784 L6 20.784 Z M24 10.392 L30 0 L36 0 M24 10.392 L30 20.784 L36 20.784" stroke="#858585" stroke-width="1.7" fill="none"/></pattern></defs>
+ <path d="M16 71 L124 12 Q175 -8 226 12 L334 71 Q349 94 334 117 L226 176 Q175 196 124 176 L16 117 Q1 94 16 71Z" fill="#ff8b16" stroke="#111" stroke-width="8"/>
+ <path d="M29 79 L129 25 Q175 6 221 25 L321 79 Q331 94 321 109 L221 163 Q175 182 129 163 L29 109 Q19 94 29 79Z" fill="url(#honey)" stroke="#ff8b16" stroke-width="3"/>
+ <g class="stud"><circle cx="46" cy="94" r="5"/><circle cx="60" cy="76" r="5"/><circle cx="60" cy="112" r="5"/><circle cx="78" cy="64" r="5"/><circle cx="78" cy="124" r="5"/><circle cx="99" cy="53" r="5"/><circle cx="99" cy="135" r="5"/><circle cx="304" cy="94" r="5"/><circle cx="290" cy="76" r="5"/><circle cx="290" cy="112" r="5"/><circle cx="272" cy="64" r="5"/><circle cx="272" cy="124" r="5"/><circle cx="251" cy="53" r="5"/><circle cx="251" cy="135" r="5"/></g>
+ <rect x="120" y="39" width="110" height="110" rx="8" fill="#ff8b16"/>
+ <rect x="129" y="48" width="92" height="92" rx="4" fill="#eeeae5" stroke="#171717" stroke-width="5"/>
+ <g id="tile-pips"></g>
+</svg>
+<p class="casino-label">Casino kiezen (optioneel)</p>
+<div class="casino-options" id="casino-options" aria-label="Casinonummer"></div>
+</div>
+<p class="intro">Tik op een dobbelsteen om die toe te voegen.<br>Klein = 1 punt · Groot = 2 punten</p>
+<div class="players" id="players"></div>
+<div class="actions"><button class="check" id="check">CONTROLEER CASINO</button><button class="reset" id="reset">↻ Casino leegmaken</button></div>
+<section id="result" aria-live="polite" hidden></section>
+</section><footer>Powered by J.O.S. Academy • v1.2 • Offline</footer>
+</main>
+<script>
+// 1. INPUT: we bewaren de aantallen per spelerskleur.
+const players = [
+ {name:'Rood',color:'#c92d32'}, {name:'Roze',color:'#c83d83'},
+ {name:'Blauw',color:'#216bc5'}, {name:'Oranje',color:'#c65c0c'},
+ {name:'Paars',color:'#754397'}, {name:'Groen',color:'#168254'}
+].map(player => ({...player, small:0, big:0}));
+const board = document.getElementById('players');
+const result = document.getElementById('result');
+// Het casinonummer is alleen visueel: het verandert de berekening niet.
+let casino = 2;
+const faces = {1:[4], 2:[2,6], 3:[2,4,6], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
+function renderCasino() {
+ document.getElementById('tile-pips').innerHTML = faces[casino].map(i => `<circle class="central-pip" cx="${148+(i%3)*27}" cy="${67+Math.floor(i/3)*27}" r="7"/>`).join('');
+ document.getElementById('casino-options').innerHTML = [1,2,3,4,5,6].map(n => `<button data-casino="${n}" aria-label="Casino ${n}" aria-pressed="${n===casino}">${n}</button>`).join('');
+}
+function dicePips() {
+ return Array.from({length:9},(_,i)=>`<span class="pip ${faces[casino].includes(i)?'':'off'}"></span>`).join('');
+}
+document.getElementById('casino-options').addEventListener('click', event => {
+ const button = event.target.closest('button[data-casino]');
+ if (!button) return;
+ casino = Number(button.dataset.casino);
+ renderCasino();
+ renderPlayers();
+});
+
+// De totale waarde: een grote dobbelsteen telt dubbel.
+function total(player) {
+ return player.small + player.big * 2;
+}
+
+// De interface: per kleur kunnen maximaal 6 kleine en 1 grote dobbelsteen worden toegevoegd.
+function renderPlayers() {
+ board.innerHTML = players.map((player, index) => `
+  <article class="player" style="--die:${player.color}">
+   <h2>${player.name}</h2>
+   <div class="dice-row">
+    ${['small','big'].map(kind => {
+      const big = kind === 'big'; const max = big ? 1 : 6; const label = big ? 'Groot' : 'Klein';
+      return `<div class="dice-control">
+       <button class="die ${big?'big':''}" data-index="${index}" data-kind="${kind}" data-delta="1" aria-label="${player.name}: ${label.toLowerCase()} toevoegen" ${player[kind]>=max?'disabled':''}>${dicePips()}</button>
+       <span class="kind">${label} (×${big?2:1})</span>
+       <span class="count">${player[kind]}/${max}</span>
+       <button class="minus" data-index="${index}" data-kind="${kind}" data-delta="-1" aria-label="${player.name}: ${label.toLowerCase()} verwijderen" ${player[kind]===0?'disabled':''}>−</button>
+      </div>`;
+    }).join('')}
+   </div><p class="total">Totaal: <strong>${total(player)}</strong></p>
+  </article>`).join('');
+}
+board.addEventListener('click', event => {
+ const button = event.target.closest('button[data-index]');
+ if (!button) return;
+ const player = players[Number(button.dataset.index)];
+ const kind = button.dataset.kind;
+ const max = kind === 'big' ? 1 : 6;
+ player[kind] = Math.max(0, Math.min(max, player[kind] + Number(button.dataset.delta)));
+ renderPlayers();
+ result.hidden = true; // Een gewijzigde invoer maakt de vorige uitslag ongeldig.
+});
+
+// 2. PROCESSING: vergelijk de totale dobbelsteenwaarde per kleur.
+function calculateResults() {
+ const active = players.filter(player => total(player) > 0);
+ const groups = new Map();
+ // Verzamel spelers met dezelfde waarde in één groep.
+ for (const player of active) {
+  const value = total(player);
+  if (!groups.has(value)) groups.set(value, []);
+  groups.get(value).push(player);
+ }
+ const ties = [];
+ const survivors = [];
+ for (const [value, group] of groups) {
+  if (group.length > 1) {
+   ties.push({value, players:group}); // Alle kleuren in deze groep vallen af.
+  } else {
+   survivors.push(group[0]);
+  }
+ }
+ survivors.sort((a,b) => total(b)-total(a));
+ ties.sort((a,b) => b.value-a.value);
+ return {active, survivors, ties};
+}
+function namesInDutch(group) {
+ return group.map(p => p.name).join(', ').replace(/, ([^,]+)$/, ' en $1');
+}
+function diceValue(value) { return value === 1 ? '1 punt' : `${value} punten`; }
+function playerRow(p, label, extraClass='') {
+ return `<li class="${extraClass}"><span class="swatch" style="background:${p.color}"></span><strong class="name">${p.name}</strong><span class="points">${diceValue(total(p))}</span><span class="award">${label}</span></li>`;
+}
+// 3. OUTPUT: eerst de gelijkstanden uitleggen, daarna de twee prijzen toekennen.
+function showResults() {
+ const {active, survivors, ties} = calculateResults();
+ let html = '';
+ if (active.length === 0) {
+  html = '<h2>Casino is leeg</h2><p>Voeg eerst dobbelstenen toe.</p>';
+ } else {
+  html = survivors.length ? `<h2>🏆 ${survivors[0].name} wint!</h2>` : '<h2>Geen winnaar!</h2><p>Alle aanwezige spelers zijn uitgeschakeld door gelijkstand.</p>';
+  if (ties.length) {
+   html += '<h3>1. Gelijkstanden</h3>' + ties.map(t => `<div class="tie-note"><p><strong>${namesInDutch(t.players)}</strong> worden uitgeschakeld: ze hebben allemaal een totale waarde van ${diceValue(t.value)}.</p><ul class="ranking">${t.players.map(p=>playerRow(p,'Uitgeschakeld','out')).join('')}</ul></div>`).join('');
+  } else {
+   html += '<h3>1. Gelijkstanden</h3><p>Geen gelijkstanden: niemand wordt uitgeschakeld.</p>';
+  }
+  html += '<h3>2. Prijzengeld</h3>';
+  if (survivors.length) {
+   html += '<ul class="ranking">' + survivors.map((p,i) => playerRow(p, i===0?'1e prijs':i===1?'2e prijs':'Geen prijzengeld',i>=2?'unpaid':'')).join('') + '</ul>';
+  }
+  if (survivors.length < 2) {
+   html += `<p>${survivors.length===0?'Beide bankbiljetten blijven onverdeeld.':'Het tweede bankbiljet blijft onverdeeld.'}</p>`;
+  }
+ }
+ result.innerHTML = html;
+ result.hidden = false;
+ result.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+document.getElementById('check').addEventListener('click',showResults);
+document.getElementById('reset').addEventListener('click',() => {
+ for (const player of players) { player.small=0; player.big=0; }
+ result.hidden=true;
+ renderPlayers();
+});
+renderCasino();
+renderPlayers();
+</script></body></html>
