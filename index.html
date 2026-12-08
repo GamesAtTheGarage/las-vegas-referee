@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17191b">
 <title>Las Vegas Referee | J.O.S.</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vegas Referee">
 <style>
 :root{color-scheme:dark;--gold:#ff9b36;--ink:#f7f4e9;--muted:#d0d0d0;--panel:#252628}*{box-sizing:border-box}body{margin:0;background:#141517;color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:530px;margin:auto;padding:16px 12px 30px}header{text-align:center;margin:4px 0 15px}header h1{font:800 clamp(26px,7vw,38px)/1 Georgia,serif;letter-spacing:1px;color:var(--gold);margin:8px 0}header p{margin:0;color:var(--muted);font-size:13px;letter-spacing:1px}.table{border:1px solid #55585b;border-radius:20px;padding:10px;background:#202124;box-shadow:inset 0 0 0 3px #18191b}.intro{text-align:center;font-size:13px;color:var(--muted);margin:0 0 12px}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.player{border:1px solid #626367;border-radius:14px;background:#292b2e;padding:9px 5px;text-align:center;min-width:0}.player h2{font-size:16px;margin:0 0 9px}.dice-row{display:flex;justify-content:center;align-items:end;gap:12px}.dice-control{display:flex;flex-direction:column;align-items:center;gap:4px}.die{position:relative;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;gap:3px;padding:7px;background:var(--die);border:1px solid #ffffff88;border-radius:9px;width:44px;height:44px;box-shadow:inset 0 -4px 0 #0003,0 3px 4px #0005;cursor:pointer;touch-action:manipulation}.die.big{width:53px;height:53px;padding:9px}.pip{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 1px 1px #0005}.big .pip{width:8px;height:8px}.die:disabled{opacity:.55;cursor:default}.die:active:not(:disabled){transform:translateY(2px)}.count{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.kind{font-size:11px;color:var(--muted)}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid white;outline-offset:3px}.minus{border:1px solid #64666a;border-radius:7px;background:#393b3e;min-width:44px;min-height:44px;font-size:20px;line-height:1}.minus:disabled{opacity:.3;cursor:default}.total{margin:8px 0 0;border-top:1px solid #ffffff20;padding-top:5px;font-size:13px;color:var(--gold)}.actions{display:grid;gap:9px;margin-top:12px}.check{background:var(--gold);color:#18191b;border:0;border-radius:11px;padding:14px;font-weight:850;font-size:16px}.reset{background:transparent;border:1px solid #77797c;border-radius:10px;padding:10px;color:var(--muted)}#result{margin-top:13px;background:#27282a;border:1px solid #76787b;border-radius:14px;padding:12px;scroll-margin:12px}#result h2{font-size:19px;margin:0 0 7px;color:var(--gold)}#result p{margin:5px 0;font-size:14px}.ranking{list-style:none;padding:0;margin:6px 0}.ranking li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff18}.swatch{width:13px;height:13px;border-radius:4px;border:1px solid #ffffff88;flex:none}.points{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--gold)}.out{color:var(--muted)}.out .name{text-decoration:line-through}footer{text-align:center;font-size:12px;color:#b6b6b6;margin-top:14px}[hidden]{display:none!important}@media(max-width:350px){.dice-row{gap:7px}.table{padding:8px}.player{padding:8px 3px}.die{width:44px;height:44px}.die.big{width:48px;height:48px}} 
 
@@ -33,7 +39,7 @@
 <div class="players" id="players"></div>
 <div class="actions"><button class="check" id="check">CONTROLEER CASINO</button><button class="reset" id="reset">↻ Casino leegmaken</button></div>
 <section id="result" aria-live="polite" hidden></section>
-</section><footer>Powered by J.O.S. Academy • v1.2 • Offline</footer>
+</section><footer>Powered by J.O.S. Academy • v1.3 • Offline</footer>
 </main>
 <script>
 // 1. INPUT: we bewaren de aantallen per spelerskleur.
@@ -159,4 +165,12 @@ document.getElementById('reset').addEventListener('click',() => {
 });
 renderCasino();
 renderPlayers();
+</script>
+<script>
+// 4. INSTALLATIE: de service worker bewaart de app voor offline gebruik.
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => {
+  navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline installatie mislukt:', error));
+ });
+}
 </script></body></html>
